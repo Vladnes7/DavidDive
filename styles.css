@@ -419,7 +419,7 @@ a{color:inherit}
   background:rgba(0,85,160,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055A0' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;
   transition:transform .3s var(--ease),background-color .3s var(--ease);
 }
-.faq details[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+.faq details[open]:not([data-collapsing]) summary::after{transform:translateY(-50%) rotate(180deg)}
 .faq p{margin:0 1.6rem 1.4rem;color:var(--ink-soft);font-size:.98rem;line-height:1.66;max-width:70ch}
 
 /* ------------------------------------------------------------------ форма */
@@ -649,7 +649,7 @@ a{color:inherit}
   background-color:rgba(140,193,233,.16);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238CC1E9' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
-.disc[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+.disc[open]:not([data-collapsing]) summary::after{transform:translateY(-50%) rotate(180deg)}
 .disc__p{
   font-family:var(--display);font-weight:600;font-size:1.15rem;
   font-variant-numeric:lining-nums tabular-nums;margin-right:.6rem;
@@ -698,6 +698,9 @@ a{color:inherit}
    Раскрывающаяся карточка рэка «Перванш»
    ========================================================================== */
 
+details[data-disclosing]{overflow:clip}
+.wreck[data-disclosing] .wreck__sum{flex:none}
+
 .wreck{padding:0;cursor:pointer}
 .wreck[open]{cursor:default;grid-column:1/-1}
 
@@ -724,7 +727,7 @@ a{color:inherit}
   content:"";width:9px;height:9px;
   border-right:2px solid currentColor;border-bottom:2px solid currentColor;
   transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease);
-}.wreck[open] .wreck__hint::after{transform:translateY(1px) rotate(-135deg)}
+}.wreck[open]:not([data-collapsing]) .wreck__hint::after{transform:translateY(1px) rotate(-135deg)}
 
 /* --- раскрытое содержимое --- */
 .wreck__body{

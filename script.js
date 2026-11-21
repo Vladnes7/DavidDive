@@ -168,6 +168,105 @@
     rises.forEach(function (el) { io.observe(el); });
   }
 
+  /* ------------------------------------------------ раскрывающиеся карточки */
+  $$('.wreck, .disc, .faq details').forEach(function (card) {
+    var summary = $('summary', card);
+    var content = summary.nextElementSibling;
+    if (typeof card.animate !== 'function') return;
+
+    var priceGrid = card.classList.contains('wreck') ? card.parentElement : null;
+    var gridCards = priceGrid ? Array.from(priceGrid.children) : [];
+    var gridAnimations = [];
+    var resize, fade;
+    var easeOut = 'cubic-bezier(.22,1,.36,1)';
+    var easeLayout = 'cubic-bezier(.4,0,.2,1)';
+
+    function measureGrid() {
+      return gridCards.map(function (item) { return item.getBoundingClientRect(); });
+    }
+
+    // «Перванш» занимает всю строку в открытом состоянии.
+    // Соседние карточки плавно переходят на новые места в сетке.
+    function moveGrid(before) {
+      gridAnimations.forEach(function (animation) { animation.cancel(); });
+      var after = measureGrid();
+      gridAnimations = [];
+      gridCards.forEach(function (item, index) {
+        var from = before[index];
+        var to = after[index];
+        var x = from.left - to.left;
+        var y = from.top - to.top;
+        var start = { translate: x + 'px ' + y + 'px' };
+        var end = { translate: '0px 0px' };
+        var changesWidth = item === card && from.width !== to.width;
+        if (!x && !y && !changesWidth) return;
+        if (changesWidth) {
+          start.width = from.width + 'px';
+          end.width = to.width + 'px';
+        }
+        gridAnimations.push(item.animate([start, end], { duration: 320, easing: easeLayout }));
+      });
+    }
+
+    function finish(opening, animated) {
+      var before = animated && !opening ? measureGrid() : [];
+      if (resize) resize.cancel();
+      if (fade) fade.cancel();
+      resize = fade = null;
+      card.open = opening;
+      card.removeAttribute('data-disclosing');
+      card.removeAttribute('data-collapsing');
+      content.inert = false;
+      if (animated && !opening && priceGrid) moveGrid(before);
+    }
+
+    summary.addEventListener('click', function (event) {
+      if (event.defaultPrevented) return;
+
+      var opening = !card.open || card.hasAttribute('data-collapsing');
+      if (reduced.matches) {
+        if (!resize) return;
+        event.preventDefault();
+        finish(opening, false);
+        gridAnimations.forEach(function (animation) { animation.cancel(); });
+        return;
+      }
+
+      event.preventDefault();
+      var before = measureGrid();
+      var startHeight = card.getBoundingClientRect().height;
+      var startOpacity = card.open ? getComputedStyle(content).opacity : 0;
+      var expandsGrid = opening && !card.open && priceGrid;
+
+      if (resize) resize.cancel();
+      if (fade) fade.cancel();
+      if (expandsGrid) {
+        gridAnimations.forEach(function (animation) { animation.cancel(); });
+      }
+
+      card.open = true;
+      card.setAttribute('data-disclosing', '');
+      card.toggleAttribute('data-collapsing', !opening);
+      if (!opening && content.contains(document.activeElement)) summary.focus({ preventScroll: true });
+      content.inert = !opening;
+
+      var borderHeight = card.offsetHeight - card.clientHeight;
+      var endHeight = opening ? card.getBoundingClientRect().height : summary.offsetHeight + borderHeight;
+      var duration = opening ? (priceGrid ? 420 : 320) : 240;
+      resize = card.animate(
+        [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+        { duration: duration, easing: easeLayout, fill: 'both' }
+      );
+      if (expandsGrid) moveGrid(before);
+      fade = content.animate(
+        [{ opacity: startOpacity }, { opacity: opening ? 1 : 0 }],
+        { duration: opening ? duration : 160, easing: easeOut, fill: 'both' }
+      );
+
+      resize.onfinish = function () { finish(opening, true); };
+    });
+  });
+
   /* ---------------------------------------------------------------- форма */
   var form  = $('#form');
   var nameI = $('#f-name');
