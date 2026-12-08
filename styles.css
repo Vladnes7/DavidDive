@@ -957,7 +957,12 @@ details[data-disclosing]{overflow:clip}
 }
 
 /* --- отзыв целиком: тот же лайтбокс, вместо фото — увеличенная карточка -- */
-.lb--rev .lb__stage{padding:4.4rem clamp(1rem,6vw,3rem) 5.8rem}
+.lb--rev .lb__stage{
+  padding:4.4rem clamp(1rem,6vw,3rem) 5.8rem;
+  grid-template-rows:minmax(0,1fr);
+}
+.lb--rev .revCard{max-height:100%;overflow:auto}
+.lb--rev .revCard blockquote{white-space:pre-line}
 .revCard{
   max-width:560px;width:100%;
   display:flex;flex-direction:column;gap:1.2rem;
