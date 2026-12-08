@@ -341,13 +341,10 @@ a{color:inherit}
   --gap:1rem;
   display:flex;gap:var(--gap);overflow:hidden;
   padding:.5rem 0;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
 }
 .marquee__row{
   display:flex;gap:var(--gap);flex-shrink:0;
   animation:marquee var(--dur,52s) linear infinite;
-  will-change:transform;
 }@keyframes marquee{
   from{transform:translateX(0)}
   to{transform:translateX(calc(-100% - var(--gap)))}
@@ -362,9 +359,8 @@ a{color:inherit}
   flex:0 0 320px;width:320px;
   display:flex;flex-direction:column;gap:.9rem;
   padding:1.6rem;border-radius:var(--r-lg);
-  background:rgba(255,255,255,.07);
+  background:#233754;
   border:1px solid rgba(255,255,255,.16);
-  backdrop-filter:blur(14px) saturate(1.3);
   box-shadow:
     inset 1px 1px 1px -.5px rgba(255,255,255,.55),
     inset -1px -1px 1px -.5px rgba(255,255,255,.35),
@@ -972,6 +968,7 @@ details[data-disclosing]{overflow:clip}
   backdrop-filter:blur(14px) saturate(1.3);
   box-shadow:0 30px 80px rgba(0,0,0,.5);
 }
+.revCard .rev__h[hidden]{display:none}
 .revCard .rev__av{width:56px;height:56px;font-size:1.25rem}
 .revCard .rev__n{font-size:1.2rem}
 .revCard .rev__stars svg{width:19px;height:19px}

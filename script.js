@@ -477,6 +477,7 @@
     return;
   }
 
+  var author = document.getElementById('revLbAuthor');
   var av = document.getElementById('revLbAv');
   var nm = document.getElementById('revLbN');
   var stars = document.getElementById('revLbStars');
@@ -495,8 +496,8 @@
     var s = c.querySelector('.rev__stars');
     var text = c.querySelector('blockquote');
     return {
-      av: c.querySelector('.rev__av').textContent,
-      name: c.querySelector('.rev__n').textContent,
+      av: c.querySelector('.rev__av')?.textContent || '',
+      name: c.querySelector('.rev__n')?.textContent || '',
       starsHtml: s.innerHTML,
       starsLabel: s.getAttribute('aria-label') || '',
       quote: text.getAttribute('data-full-review') || text.textContent
@@ -507,6 +508,7 @@
     var d = dataOf(idx);
     av.textContent = d.av;
     nm.textContent = d.name;
+    author.hidden = !d.name;
     stars.innerHTML = d.starsHtml;
     stars.setAttribute('aria-label', d.starsLabel);
     quote.textContent = d.quote;
