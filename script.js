@@ -493,12 +493,13 @@
   function dataOf(i) {
     var c = cards[i];
     var s = c.querySelector('.rev__stars');
+    var text = c.querySelector('blockquote');
     return {
       av: c.querySelector('.rev__av').textContent,
       name: c.querySelector('.rev__n').textContent,
       starsHtml: s.innerHTML,
       starsLabel: s.getAttribute('aria-label') || '',
-      quote: c.querySelector('blockquote').textContent
+      quote: text.getAttribute('data-full-review') || text.textContent
     };
   }
 
@@ -509,6 +510,7 @@
     stars.innerHTML = d.starsHtml;
     stars.setAttribute('aria-label', d.starsLabel);
     quote.textContent = d.quote;
+    quote.parentElement.scrollTop = 0;
     num.textContent = (idx + 1) + ' / ' + cards.length;
   }
 
